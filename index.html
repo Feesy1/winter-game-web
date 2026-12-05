@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+	<title>Зимняя бухта — играть в браузере</title>
+	<style>
+		html, body, #canvas {
+			margin: 0;
+			padding: 0;
+			border: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		body {
+			color: #e2e6f0;
+			background: radial-gradient(circle at 50% 35%, #1d2538 0%, #0e131e 70%, #090c14 100%);
+			font-family: 'Segoe UI', 'Noto Sans', system-ui, -apple-system, sans-serif;
+			overflow: hidden;
+			touch-action: none;
+		}
+
+		#canvas {
+			display: block;
+		}
+
+		#canvas:focus {
+			outline: none;
+		}
+
+		#status {
+			position: fixed;
+			inset: 0;
+			background: radial-gradient(circle at 50% 38%, rgba(28, 36, 54, 0.96) 0%, rgba(12, 16, 26, 0.98) 75%);
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			gap: 18px;
+			padding: 24px;
+			box-sizing: border-box;
+			z-index: 20;
+		}
+
+		#status-splash {
+			width: 104px;
+			height: 104px;
+			border-radius: 18px;
+			box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 191, 117, 0.16);
+			border: 1px solid rgba(255, 204, 140, 0.25);
+			object-fit: cover;
+		}
+
+		#status-splash.show-image--false {
+			display: none;
+		}
+
+		.title {
+			font-size: 28px;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			color: #f4e6d2;
+			text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+			margin: 0;
+		}
+
+		.subtitle {
+			font-size: 14px;
+			color: #9ba7be;
+			margin: -10px 0 4px 0;
+		}
+
+		.progress-wrap {
+			width: min(460px, 86vw);
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.progress-track {
+			width: 100%;
+			height: 10px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.09);
+			border: 1px solid rgba(255, 210, 155, 0.2);
+			overflow: hidden;
+		}
+
+		#status-progress-bar {
+			height: 100%;
+			width: 0%;
+			border-radius: 999px;
+			background: linear-gradient(90deg, #c97f3c 0%, #f5b971 100%);
+			box-shadow: 0 0 14px rgba(245, 185, 113, 0.5);
+			transition: width 0.18s ease-out;
+		}
+
+		#status-progress-bar.indeterminate {
+			width: 100%;
+			background: linear-gradient(90deg, #28344c 0%, #f0b169 50%, #28344c 100%);
+			background-size: 200% 100%;
+			animation: shimmer 1.4s linear infinite;
+		}
+
+		@keyframes shimmer {
+			0% { background-position: 200% 0; }
+			100% { background-position: -200% 0; }
+		}
+
+		#status-text {
+			font-size: 13px;
+			color: #c7d1e3;
+			text-align: center;
+		}
+
+		.controls-card {
+			margin-top: 8px;
+			max-width: 520px;
+			padding: 12px 16px;
+			border-radius: 10px;
+			background: rgba(14, 18, 28, 0.72);
+			border: 1px solid rgba(155, 170, 200, 0.18);
+			font-size: 12.5px;
+			line-height: 1.55;
+			color: #aab6cc;
+			text-align: center;
+		}
+
+		.controls-card b {
+			color: #f3c892;
+			font-weight: 600;
+		}
+
+		#status-notice {
+			display: none;
+			max-width: 560px;
+			background-color: #4f2530;
+			border-radius: 10px;
+			border: 1px solid #9b4859;
+			color: #f4e4e7;
+			line-height: 1.4;
+			padding: 14px 18px;
+			text-align: center;
+		}
+
+		#click-hint {
+			position: fixed;
+			left: 50%;
+			bottom: 18px;
+			transform: translateX(-50%);
+			padding: 8px 16px;
+			border-radius: 999px;
+			background: rgba(13, 17, 26, 0.78);
+			border: 1px solid rgba(243, 200, 146, 0.35);
+			color: #efe2cf;
+			font-size: 13px;
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.35s ease;
+			z-index: 15;
+		}
+
+		#click-hint.visible {
+			opacity: 1;
+		}
+	</style>
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+	<canvas id="canvas">
+		Ваш браузер не поддерживает элемент canvas / WebGL2.
+	</canvas>
+
+	<noscript>
+		Для запуска игры требуется включить JavaScript.
+	</noscript>
+
+	<div id="status">
+		<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="Зимняя бухта">
+		<h1 class="title">Зимняя бухта</h1>
+		<div class="subtitle">3D-выживание · WebGL2-версия для браузера</div>
+		<div class="progress-wrap" id="status-progress">
+			<div class="progress-track">
+				<div id="status-progress-bar"></div>
+			</div>
+			<div id="status-text">Подготовка к загрузке…</div>
+		</div>
+		<div class="controls-card">
+			<b>ЛКМ по экрану</b> — захват камеры · <b>WASD</b> — ходьба · <b>Shift</b> — бег ·
+			<b>E / ЛКМ</b> — взаимодействие · <b>Tab</b> — инвентарь · <b>M</b> — карта ·
+			<b>J</b> — дневник · <b>V</b> — вид сверху · <b>Esc</b> — меню и курсор
+		</div>
+		<div id="status-notice"></div>
+	</div>
+
+	<div id="click-hint">Кликни по экрану для захвата мыши · Esc — освободить курсор</div>
+
+	<script src="index.js"></script>
+	<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":148651008,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(async function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusBar = document.getElementById('status-progress-bar');
+	const statusText = document.getElementById('status-text');
+	const statusNotice = document.getElementById('status-notice');
+	const clickHint = document.getElementById('click-hint');
+	const canvas = document.getElementById('canvas');
+
+	let initializing = true;
+
+	function setStatusMode(mode) {
+		if (!initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			clickHint.classList.add('visible');
+			const hideHint = () => clickHint.classList.remove('visible');
+			canvas.addEventListener('pointerdown', hideHint, { once: true });
+			setTimeout(hideHint, 9000);
+			return;
+		}
+		statusProgress.style.display = mode === 'progress' ? 'flex' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+	}
+
+	function setStatusNotice(text) {
+		statusNotice.textContent = '';
+		text.split('\n').forEach((line, idx) => {
+			if (idx > 0) statusNotice.appendChild(document.createElement('br'));
+			statusNotice.appendChild(document.createTextNode(line));
+		});
+	}
+
+	function updateProgress(current, total) {
+		if (current > 0 && total > 0) {
+			const pct = Math.min(100, Math.round((current / total) * 100));
+			statusBar.classList.remove('indeterminate');
+			statusBar.style.width = pct + '%';
+			const curMb = (current / (1024 * 1024)).toFixed(1);
+			const totMb = (total / (1024 * 1024)).toFixed(1);
+			if (pct >= 100) {
+				statusBar.classList.add('indeterminate');
+				statusText.textContent = 'Инициализация 3D-мира и шейдеров…';
+			} else {
+				statusText.textContent = `Загрузка мира: ${curMb} / ${totMb} МБ (${pct}%)`;
+			}
+		} else {
+			statusBar.classList.add('indeterminate');
+			statusText.textContent = 'Запуск движка…';
+		}
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('Произошла неизвестная ошибка запуска WebGL2.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		displayFailureNotice(
+			'Браузер не поддерживает необходимые функции WebGL2 / WebAssembly:\n' + missing.join(', ')
+		);
+		return;
+	}
+
+	setStatusMode('progress');
+
+	try {
+		const exe = GODOT_CONFIG.executable || 'index';
+		const packName = `${exe}.pck`;
+		let manifest = null;
+		try {
+			const mResp = await fetch(`${packName}.json`, { cache: 'no-cache' });
+			if (mResp.ok) {
+				manifest = await mResp.json();
+			}
+		} catch (_) {
+			manifest = null;
+		}
+
+		if (manifest && Array.isArray(manifest.parts) && manifest.parts.length > 0) {
+			const wasmTotal = (GODOT_CONFIG.fileSizes && GODOT_CONFIG.fileSizes[`${exe}.wasm`]) || 0;
+			const pckTotal = manifest.totalSize || manifest.parts.reduce((a, p) => a + (p.size || 0), 0);
+			const grandTotal = wasmTotal + pckTotal;
+			let wasmLoaded = 0;
+			const partLoaded = new Array(manifest.parts.length).fill(0);
+
+			const refreshProgress = () => {
+				let sum = wasmLoaded;
+				for (let i = 0; i < partLoaded.length; i++) sum += partLoaded[i];
+				updateProgress(sum, grandTotal);
+			};
+
+			const pckBuf = new Uint8Array(pckTotal);
+			let offset = 0;
+			const jobs = manifest.parts.map((part, idx) => {
+				const partOffset = offset;
+				offset += part.size;
+				return (async () => {
+					const resp = await fetch(part.file);
+					if (!resp.ok) {
+						throw new Error(`Не удалось загрузить ${part.file} (HTTP ${resp.status})`);
+					}
+					if (resp.body && resp.body.getReader) {
+						const reader = resp.body.getReader();
+						let pos = partOffset;
+						while (true) {
+							const { done, value } = await reader.read();
+							if (done) break;
+							pckBuf.set(value, pos);
+							pos += value.byteLength;
+							partLoaded[idx] += value.byteLength;
+							refreshProgress();
+						}
+					} else {
+						const arr = new Uint8Array(await resp.arrayBuffer());
+						pckBuf.set(arr, partOffset);
+						partLoaded[idx] = arr.byteLength;
+						refreshProgress();
+					}
+				})();
+			});
+
+			engine.config.update({
+				onProgress: function (cur, tot) {
+					wasmLoaded = cur;
+					refreshProgress();
+				},
+			});
+
+			await Promise.all([engine.init(exe), ...jobs]);
+			updateProgress(grandTotal, grandTotal);
+			await engine.preloadFile(pckBuf.buffer, packName);
+			await engine.start({ args: ['--main-pack', packName] });
+			setStatusMode('hidden');
+		} else {
+			await engine.startGame({ onProgress: updateProgress });
+			setStatusMode('hidden');
+		}
+	} catch (err) {
+		displayFailureNotice(err);
+	}
+}());
+	</script>
+</body>
+</html>
+

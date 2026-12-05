@@ -1,0 +1,21 @@
+{
+    "totalSize":  148651008,
+    "parts":  [
+                  {
+                      "file":  "index.pck.part00",
+                      "size":  41943040
+                  },
+                  {
+                      "file":  "index.pck.part01",
+                      "size":  41943040
+                  },
+                  {
+                      "file":  "index.pck.part02",
+                      "size":  41943040
+                  },
+                  {
+                      "file":  "index.pck.part03",
+                      "size":  22821888
+                  }
+              ]
+}
