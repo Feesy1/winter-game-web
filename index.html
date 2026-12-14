@@ -1,367 +1,644 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-	<title>Зимняя бухта — играть в браузере</title>
-	<style>
-		html, body, #canvas {
-			margin: 0;
-			padding: 0;
-			border: 0;
-			width: 100%;
-			height: 100%;
-		}
-
-		body {
-			color: #e2e6f0;
-			background: radial-gradient(circle at 50% 35%, #1d2538 0%, #0e131e 70%, #090c14 100%);
-			font-family: 'Segoe UI', 'Noto Sans', system-ui, -apple-system, sans-serif;
-			overflow: hidden;
-			touch-action: none;
-		}
-
-		#canvas {
-			display: block;
-		}
-
-		#canvas:focus {
-			outline: none;
-		}
-
-		#status {
-			position: fixed;
-			inset: 0;
-			background: radial-gradient(circle at 50% 38%, rgba(28, 36, 54, 0.96) 0%, rgba(12, 16, 26, 0.98) 75%);
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			gap: 18px;
-			padding: 24px;
-			box-sizing: border-box;
-			z-index: 20;
-		}
-
-		#status-splash {
-			width: 104px;
-			height: 104px;
-			border-radius: 18px;
-			box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 191, 117, 0.16);
-			border: 1px solid rgba(255, 204, 140, 0.25);
-			object-fit: cover;
-		}
-
-		#status-splash.show-image--false {
-			display: none;
-		}
-
-		.title {
-			font-size: 28px;
-			font-weight: 600;
-			letter-spacing: 0.04em;
-			color: #f4e6d2;
-			text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
-			margin: 0;
-		}
-
-		.subtitle {
-			font-size: 14px;
-			color: #9ba7be;
-			margin: -10px 0 4px 0;
-		}
-
-		.progress-wrap {
-			width: min(460px, 86vw);
-			display: flex;
-			flex-direction: column;
-			gap: 8px;
-		}
-
-		.progress-track {
-			width: 100%;
-			height: 10px;
-			border-radius: 999px;
-			background: rgba(255, 255, 255, 0.09);
-			border: 1px solid rgba(255, 210, 155, 0.2);
-			overflow: hidden;
-		}
-
-		#status-progress-bar {
-			height: 100%;
-			width: 0%;
-			border-radius: 999px;
-			background: linear-gradient(90deg, #c97f3c 0%, #f5b971 100%);
-			box-shadow: 0 0 14px rgba(245, 185, 113, 0.5);
-			transition: width 0.18s ease-out;
-		}
-
-		#status-progress-bar.indeterminate {
-			width: 100%;
-			background: linear-gradient(90deg, #28344c 0%, #f0b169 50%, #28344c 100%);
-			background-size: 200% 100%;
-			animation: shimmer 1.4s linear infinite;
-		}
-
-		@keyframes shimmer {
-			0% { background-position: 200% 0; }
-			100% { background-position: -200% 0; }
-		}
-
-		#status-text {
-			font-size: 13px;
-			color: #c7d1e3;
-			text-align: center;
-		}
-
-		.controls-card {
-			margin-top: 8px;
-			max-width: 520px;
-			padding: 12px 16px;
-			border-radius: 10px;
-			background: rgba(14, 18, 28, 0.72);
-			border: 1px solid rgba(155, 170, 200, 0.18);
-			font-size: 12.5px;
-			line-height: 1.55;
-			color: #aab6cc;
-			text-align: center;
-		}
-
-		.controls-card b {
-			color: #f3c892;
-			font-weight: 600;
-		}
-
-		#status-notice {
-			display: none;
-			max-width: 560px;
-			background-color: #4f2530;
-			border-radius: 10px;
-			border: 1px solid #9b4859;
-			color: #f4e4e7;
-			line-height: 1.4;
-			padding: 14px 18px;
-			text-align: center;
-		}
-
-		#click-hint {
-			position: fixed;
-			left: 50%;
-			bottom: 18px;
-			transform: translateX(-50%);
-			padding: 8px 16px;
-			border-radius: 999px;
-			background: rgba(13, 17, 26, 0.78);
-			border: 1px solid rgba(243, 200, 146, 0.35);
-			color: #efe2cf;
-			font-size: 13px;
-			pointer-events: none;
-			opacity: 0;
-			transition: opacity 0.35s ease;
-			z-index: 15;
-		}
-
-		#click-hint.visible {
-			opacity: 1;
-		}
-	</style>
-	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101e2b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Зимняя бухта · Северный остров</title>
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none}
+:root{color-scheme:dark;--ink:#0b1521;--ice:#c3d6e0;--paper:#f5f4e9;--gold:#ffce86;--rim:rgba(207,227,233,.36);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--s:clamp(43px,11.8vh,58px)}
+html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:var(--ink);color:var(--paper);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+#icons{position:fixed;pointer-events:none}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{color:inherit;display:inline-flex;justify-content:center;align-items:center;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--rim);border-radius:8px;background:rgba(13,26,38,.68);padding:0;outline-offset:3px;box-shadow:0 2px 6px #050c1640}
+button:active,button.down{background:#e8bc78!important;border-color:var(--gold);color:var(--ink)!important}
+button>*{pointer-events:none}
+button:focus:not(:focus-visible){outline:none}
+h1,h2,p{margin:0;font-weight:400}
+h1,h2{font-family:Georgia,"Times New Roman",serif}
+h2{font-size:clamp(24px,6.6vh,36px);line-height:1.06}
+p,small{color:var(--ice)}
+p{font-size:clamp(13px,3.3vh,16px)}
+small{font-size:12px}
+#frame{position:fixed;inset:var(--top) var(--right) var(--bottom) var(--left);overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;outline:none}
+#intro,.veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--top)) calc(14px + var(--right)) calc(10px + var(--bottom)) calc(14px + var(--left))}
+#intro{justify-content:flex-start;background:linear-gradient(90deg,rgba(6,15,27,.95),rgba(8,19,32,.70) 35%,rgba(13,25,42,.06) 76%),linear-gradient(transparent 62%,rgba(7,15,24,.82)),#11263a url("shore.webp") 64% center/cover no-repeat;z-index:5}
+.cover{margin:0 0 2.5vh clamp(15px,6.6vw,120px);width:min(42vw,460px)}
+.overline,footer{letter-spacing:.18em;text-transform:uppercase;font-size:clamp(10px,2.4vh,13px);font-weight:600;color:var(--gold)}
+.overline{display:flex;align-items:center;gap:12px}
+.overline svg{width:clamp(23px,6.8vh,36px);height:auto;aspect-ratio:1;stroke-width:2.4}
+h1{font-size:clamp(42px,min(10vw,16.3vh),122px);line-height:.95;letter-spacing:-.03em;margin:3.3vh 0 6vh;text-shadow:0 3px 20px #0006}
+#start,#retry{background:var(--gold);border:0;color:#201b18;font-size:clamp(15px,3.2vh,18px);font-weight:650;gap:36px;border-radius:4px;padding:0 23px;min-height:clamp(45px,11vh,56px)}
+#start b{font-size:24px;font-weight:400}
+#launch p,#status p,#failure p{margin:1.2vh 0;font-size:clamp(12px,2.85vh,15px)}
+#failure p{color:#ffddb8}
+footer{position:absolute;bottom:calc(3.2vh + var(--bottom));left:calc(14px + var(--left) + clamp(15px,6.6vw,120px));right:calc(6vw + var(--right));display:flex;justify-content:space-between;font-size:clamp(9px,1.9vh,11px);letter-spacing:.12em;color:#d9e3ebbf}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#phase,#percent{font-weight:600;line-height:1.2;font-size:clamp(14px,3.2vh,18px)}
+#percent{color:var(--gold);font-variant-numeric:tabular-nums}
+#track{position:relative;overflow:hidden;height:4px;border-radius:4px;margin:12px 0;background:#cfdee534}
+#progress{height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0;will-change:transform}
+.preparing #progress{width:33%;animation:sweep 1.65s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(205%)}}
+.veil{background:#081420b8;z-index:4}
+#turn{background:linear-gradient(#0b1925a8,#071522de),#0e202e url("shore.webp") 62% center/cover;z-index:8;text-align:center}
+#turn svg{color:var(--gold);width:60px;height:60px;margin:0 auto 20px}
+#turn h2{margin-bottom:10px}
+#pad,#modalKeys,#surface{position:absolute;inset:0}
+#pad,#modalKeys{pointer-events:none}
+#surface,#pad button,#modalKeys button{pointer-events:auto}
+#pad button,#modalKeys button,#resume{width:var(--s);height:var(--s);border-radius:50%;background:#102030b8;box-shadow:0 2px 6px #030e1e44,inset 0 0 0 2px #0f182552;border:1px solid #d5e7ee91}
+#pad button>svg,#modalKeys button>svg{width:52%;height:52%}
+#tools{display:flex;gap:clamp(6px,1.2vw,14px);position:absolute;top:3.5%;right:max(12%,88px)}
+#pad #compass{position:absolute;right:0;top:0;width:max(11%,83px);height:max(22%,80px);box-shadow:none;background:transparent;border:none}
+#stick{position:absolute;left:12%;top:61%;width:calc(2.12 * var(--s));height:calc(2.12 * var(--s));border:1.5px solid #e8f4fd83;background:#06132245;box-shadow:inset 0 0 0 5px #f4fcff0e,0 1px 5px #04142736;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#stick:before,#stick:after{content:"";position:absolute;inset:7% 49.5%;background:#e5f5ff55}
+#stick:after{transform:rotate(90deg)}
+#knob{position:absolute;width:44%;height:44%;top:28%;left:28%;border-radius:50%;background:#e3eef1bd;border:1px solid #ddecf8;box-shadow:0 1px 7px #07182566;z-index:1}
+#stick.run{border-color:var(--gold);background:#d4943338}
+#stick.run #knob{background:var(--gold);border-color:#ffe8b6}
+#act,#angle,#next,#cook,#back,#reel,#extra{position:absolute}
+#pad #act,#modalKeys #reel{right:4.7%;bottom:10%;width:calc(1.47 * var(--s));height:calc(1.47 * var(--s));border-color:#f6dfaabd;background:#102234bb}
+#pad #act.live{background:#674622d9;border:2px solid #ffdc92;box-shadow:inset 0 0 0 3px #371c1099,0 0 16px #f8b54f66}
+#act span,#next span,#cook span{position:absolute;right:-3%;bottom:-1%;color:var(--ink);font-size:11px;width:17px;height:17px;line-height:17px;border-radius:50%;background:var(--gold);text-align:center}
+#angle{right:calc(4.7% + 1.75 * var(--s));bottom:7%}
+#next{right:3.4%;bottom:calc(10% + 1.7 * var(--s))}
+#cook{right:calc(4.7% + 1.45 * var(--s));bottom:calc(10% + 1.38 * var(--s))}
+#back{left:6px;top:calc(50% - var(--s)/2)}
+#modalKeys #extra{left:6px;top:calc(50% + var(--s)/2 + 8px);font-size:12px;line-height:1.05;color:var(--gold)}
+#modalKeys #reel{font-size:13px;font-weight:600}
+#drawer{overflow:hidden}
+.paper{position:relative;width:min(540px,92vw);max-height:100%;overflow:auto;touch-action:pan-y;padding:clamp(10px,4vh,24px) clamp(18px,4vw,36px);background:#0d1e2cf7;border:1px solid #dbb9847d;border-radius:12px;box-shadow:0 12px 80px #06111b70}
+#drawer :not(button){touch-action:pan-y}
+#resume{width:42px;height:42px;position:absolute;top:10px;right:12px}
+.paper h2{margin:.65vh 0 3vh}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(5px,1.7vh,10px)}
+.grid button{min-height:clamp(42px,11vh,54px);padding:6px 12px;justify-content:flex-start;gap:10px;background:#1a3043;font-size:clamp(13px,3.4vh,16px)}
+.grid svg{color:var(--gold);width:20px;height:20px}
+.paper p{margin:2.6vh 0 1vh;font-size:clamp(12px,3.2vh,14px)}
+.paper small{display:block;color:#ebb977}
+@media (orientation:portrait){
+ #intro{align-items:flex-end;background:linear-gradient(transparent 5%,#0914235c 35%,#081727ef 82%),#0f2335 url("shore.webp") 63% center/cover no-repeat}
+ .cover{width:100%;margin:0 5vw 10vh}
+ h1{font-size:clamp(55px,17vw,104px);margin:2.3vh 0 4vh}
+ #start{width:100%;justify-content:space-between}
+ #launch p{margin-top:14px}
+}
+@media (max-width:660px) and (orientation:landscape){
+ #tools{gap:4px;right:82px;top:4px}
+ #pad #compass{width:76px}
+ #tools button{width:40px;height:40px}
+ #stick{top:57%}
+ #pad #act{right:4%}
+}
+@media(max-height:340px) and (orientation:landscape){
+ h1{font-size:14vh;margin:2.3vh 0 4vh}
+ .paper h2{font-size:20px;margin:2px 0 7px}
+ .grid{gap:4px}.grid button{min-height:38px}
+ .paper p{margin:5px 0}
+ .paper small{font-size:11px}
+ #stick{top:54%}
+}
+@media(prefers-reduced-motion:reduce){.preparing #progress{animation:none;width:100%;transform:scaleX(1)!important}}
+#modalKeys #nav{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+#modalKeys #nav button{font-size:23px;line-height:1;font-family:Arial,sans-serif}
+#modalKeys #read{position:absolute;left:6px;top:calc(50% - var(--s)*1.5 - 10px)}
+#modalKeys #read.reading{border-color:var(--gold);color:var(--gold)}
+#modalKeys #read.reading #cross{display:none}
+#modalKeys #read.reading{touch-action:none}
+@media (max-aspect-ratio:19/10){
+ #modalKeys #nav button,#modalKeys #read,#modalKeys #back,#modalKeys #extra{width:37px;height:37px;background-color:#0e2235de}
+ #modalKeys #nav{right:1px}
+ #modalKeys #read,#modalKeys #back,#modalKeys #extra{left:1px}
+}
+#pageDrag{position:absolute;inset:0;pointer-events:auto}
+</style>
 </head>
 <body>
-	<canvas id="canvas">
-		Ваш браузер не поддерживает элемент canvas / WebGL2.
-	</canvas>
-
-	<noscript>
-		Для запуска игры требуется включить JavaScript.
-	</noscript>
-
-	<div id="status">
-		<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="Зимняя бухта">
-		<h1 class="title">Зимняя бухта</h1>
-		<div class="subtitle">3D-выживание · WebGL2-версия для браузера</div>
-		<div class="progress-wrap" id="status-progress">
-			<div class="progress-track">
-				<div id="status-progress-bar"></div>
-			</div>
-			<div id="status-text">Подготовка к загрузке…</div>
-		</div>
-		<div class="controls-card">
-			<b>ЛКМ по экрану</b> — захват камеры · <b>WASD</b> — ходьба · <b>Shift</b> — бег ·
-			<b>E / ЛКМ</b> — взаимодействие · <b>Tab</b> — инвентарь · <b>M</b> — карта ·
-			<b>J</b> — дневник · <b>V</b> — вид сверху · <b>Esc</b> — меню и курсор
-		</div>
-		<div id="status-notice"></div>
-	</div>
-
-	<div id="click-hint">Кликни по экрану для захвата мыши · Esc — освободить курсор</div>
-
-	<script src="index.js"></script>
-	<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":148651008,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(async function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusBar = document.getElementById('status-progress-bar');
-	const statusText = document.getElementById('status-text');
-	const statusNotice = document.getElementById('status-notice');
-	const clickHint = document.getElementById('click-hint');
-	const canvas = document.getElementById('canvas');
-
-	let initializing = true;
-
-	function setStatusMode(mode) {
-		if (!initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			clickHint.classList.add('visible');
-			const hideHint = () => clickHint.classList.remove('visible');
-			canvas.addEventListener('pointerdown', hideHint, { once: true });
-			setTimeout(hideHint, 9000);
-			return;
-		}
-		statusProgress.style.display = mode === 'progress' ? 'flex' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-	}
-
-	function setStatusNotice(text) {
-		statusNotice.textContent = '';
-		text.split('\n').forEach((line, idx) => {
-			if (idx > 0) statusNotice.appendChild(document.createElement('br'));
-			statusNotice.appendChild(document.createTextNode(line));
-		});
-	}
-
-	function updateProgress(current, total) {
-		if (current > 0 && total > 0) {
-			const pct = Math.min(100, Math.round((current / total) * 100));
-			statusBar.classList.remove('indeterminate');
-			statusBar.style.width = pct + '%';
-			const curMb = (current / (1024 * 1024)).toFixed(1);
-			const totMb = (total / (1024 * 1024)).toFixed(1);
-			if (pct >= 100) {
-				statusBar.classList.add('indeterminate');
-				statusText.textContent = 'Инициализация 3D-мира и шейдеров…';
-			} else {
-				statusText.textContent = `Загрузка мира: ${curMb} / ${totMb} МБ (${pct}%)`;
-			}
-		} else {
-			statusBar.classList.add('indeterminate');
-			statusText.textContent = 'Запуск движка…';
-		}
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('Произошла неизвестная ошибка запуска WebGL2.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		displayFailureNotice(
-			'Браузер не поддерживает необходимые функции WebGL2 / WebAssembly:\n' + missing.join(', ')
-		);
-		return;
-	}
-
-	setStatusMode('progress');
-
-	try {
-		const exe = GODOT_CONFIG.executable || 'index';
-		const packName = `${exe}.pck`;
-		let manifest = null;
-		try {
-			const mResp = await fetch(`${packName}.json`, { cache: 'no-cache' });
-			if (mResp.ok) {
-				manifest = await mResp.json();
-			}
-		} catch (_) {
-			manifest = null;
-		}
-
-		if (manifest && Array.isArray(manifest.parts) && manifest.parts.length > 0) {
-			const wasmTotal = (GODOT_CONFIG.fileSizes && GODOT_CONFIG.fileSizes[`${exe}.wasm`]) || 0;
-			const pckTotal = manifest.totalSize || manifest.parts.reduce((a, p) => a + (p.size || 0), 0);
-			const grandTotal = wasmTotal + pckTotal;
-			let wasmLoaded = 0;
-			const partLoaded = new Array(manifest.parts.length).fill(0);
-
-			const refreshProgress = () => {
-				let sum = wasmLoaded;
-				for (let i = 0; i < partLoaded.length; i++) sum += partLoaded[i];
-				updateProgress(sum, grandTotal);
-			};
-
-			const pckBuf = new Uint8Array(pckTotal);
-			let offset = 0;
-			const jobs = manifest.parts.map((part, idx) => {
-				const partOffset = offset;
-				offset += part.size;
-				return (async () => {
-					const resp = await fetch(part.file);
-					if (!resp.ok) {
-						throw new Error(`Не удалось загрузить ${part.file} (HTTP ${resp.status})`);
-					}
-					if (resp.body && resp.body.getReader) {
-						const reader = resp.body.getReader();
-						let pos = partOffset;
-						while (true) {
-							const { done, value } = await reader.read();
-							if (done) break;
-							pckBuf.set(value, pos);
-							pos += value.byteLength;
-							partLoaded[idx] += value.byteLength;
-							refreshProgress();
-						}
-					} else {
-						const arr = new Uint8Array(await resp.arrayBuffer());
-						pckBuf.set(arr, partOffset);
-						partLoaded[idx] = arr.byteLength;
-						refreshProgress();
-					}
-				})();
-			});
-
-			engine.config.update({
-				onProgress: function (cur, tot) {
-					wasmLoaded = cur;
-					refreshProgress();
-				},
-			});
-
-			await Promise.all([engine.init(exe), ...jobs]);
-			updateProgress(grandTotal, grandTotal);
-			await engine.preloadFile(pckBuf.buffer, packName);
-			await engine.start({ args: ['--main-pack', packName] });
-			setStatusMode('hidden');
-		} else {
-			await engine.startGame({ onProgress: updateProgress });
-			setStatusMode('hidden');
-		}
-	} catch (err) {
-		displayFailureNotice(err);
-	}
-}());
-	</script>
+<svg width="0" height="0" id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-mark" viewBox="0 0 64 64"><path d="M32 1v62M1 32h62M10 10l44 44M10 54 54 10M24 7l8 7 8-7M24 57l8-7 8 7M7 24l7 8-7 8M57 24l-7 8 7 8M32 14l18 18-18 18-18-18z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M9 5V3c0-2 6-2 6 0v2M5 10c0-7 14-7 14 0v9q0 2-2 2H7q-2 0-2-2zM5 11H3v7h2M19 11h2v7h-2M8 21v-7h8v7M8 16h8M10 9h4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6-14v16M4 13l2-3m5 1 2 1m4-1 3-3"/></symbol>
+<symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm-2 15h15M8 3v15m3-11h5m-5 4h3"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M1 12C7 1 17 1 23 12 17 23 7 23 1 12Z"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 13V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v6a8 8 0 0 1-8 8c-3 0-4-1-6-4l-3.1-5a1.8 1.8 0 0 1 2.8-2.1L7 13Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/></symbol>
+<symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 11h16l-2 9H6zM2 13h2m16 0h2M6 8h12m-9-3c2-1-2-2 0-4m6 4c2-1-2-2 0-4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></symbol>
+<symbol id="i-turn" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M18 11v2M4 2h13l-2-1M20 22H7l2 1"/></symbol>
+<symbol id="i-wide" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3zM7 21v-8h10v8M7 3v6h9V3m-3 2v2"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M2 6h8l2 3h9v10H2zM2 19l3-7h18l-2 7"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M7 3v6m0 4v8m10-18v10m0 4v4"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="15" r="2"/></symbol>
+</defs></svg>
+<div id="frame">
+<canvas id="canvas" tabindex="0" aria-label="Зимняя бухта"></canvas>
+<section id="pad" aria-label="Управление" hidden>
+ <div id="surface"></div>
+ <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+ <div id="tools">
+  <button data-key="pack" aria-label="Рюкзак"><svg><use href="#i-bag"/></svg></button>
+  <button data-key="notes" aria-label="Дневник"><svg><use href="#i-journal"/></svg></button>
+  <button id="options" aria-label="Меню похода"><svg><use href="#i-more"/></svg></button>
+ </div>
+ <button id="compass" data-key="map" aria-label="Карта"></button>
+ <button id="angle" data-key="angle" aria-label="Сменить ракурс"><svg><use href="#i-cam"/></svg></button>
+ <button id="act" aria-label="Действие"><svg><use href="#i-hand"/></svg><span>E</span></button>
+ <button id="next" data-key="choose" aria-label="Выбрать другой предмет" hidden><svg><use href="#i-next"/></svg><span>F</span></button>
+ <button id="cook" data-key="cook" aria-label="Готовить" hidden><svg><use href="#i-pot"/></svg><span>C</span></button>
+</section>
+<div id="modalKeys" hidden>
+ <div id="pageDrag" hidden></div>
+ <button id="back" data-key="back" aria-label="Назад"><svg><use href="#i-back"/></svg></button>
+ <div id="nav" hidden>
+  <button id="prev" data-key="up" aria-label="Выше">↑</button>
+  <button id="follow" data-key="down" aria-label="Ниже">↓</button>
+ </div>
+ <button id="read" aria-label="Увеличить меню"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path id="cross" d="M10 6v8"/></svg></button>
+ <button id="reel" hidden>Тянуть</button>
+ <button id="extra" hidden></button>
+</div>
+</div>
+<section id="drawer" class="veil" aria-label="Меню похода" hidden>
+ <div class="paper">
+  <div class="bar"><span class="overline">Северный остров</span><button id="resume" aria-label="Продолжить"><svg><use href="#i-close"/></svg></button></div>
+  <h2>Поход на паузе</h2>
+  <div class="grid">
+   <button data-key="save"><svg><use href="#i-save"/></svg>Записать поход</button>
+   <button data-key="load"><svg><use href="#i-open"/></svg>Загрузить</button>
+   <button data-key="camera"><svg><use href="#i-cam"/></svg><span id="view">Из-за плеча</span></button>
+   <button data-key="map"><svg><use href="#i-map"/></svg>Карта</button>
+   <button data-key="back"><svg><use href="#i-gear"/></svg>Настройки</button>
+   <button id="full"><svg><use href="#i-wide"/></svg><span>Во весь экран</span></button>
+  </div>
+  <p id="guide">Беги, отклонив стик до края. Веди пальцем справа, чтобы осмотреться. Двумя пальцами меняй масштаб. Кнопка с глазом меняет наклон камеры.</p>
+  <small id="local">Три записи похода хранятся в этом браузере.</small>
+ </div>
+</section>
+<section id="intro">
+ <div class="cover">
+  <div class="overline"><svg><use href="#i-mark"/></svg>Северный остров</div>
+  <h1>Зимняя<br>бухта</h1>
+  <div id="launch">
+   <button id="start">Начать игру <b aria-hidden="true">→</b></button>
+   <p id="loadHint">Первая загрузка · около 110 МБ</p>
+  </div>
+  <div id="status" role="status" hidden>
+   <div class="bar"><strong id="phase">Загружаем остров</strong><span id="percent"></span></div>
+   <div id="track"><div id="progress"></div></div>
+   <p id="tip"></p>
+  </div>
+  <div id="failure" role="alert" hidden><p id="reason"></p><button id="retry">Повторить</button></div>
+ </div>
+ <footer><span id="platform">Браузерная версия</span><span id="version"></span></footer>
+</section>
+<section id="turn" class="veil" hidden>
+ <div><svg><use href="#i-turn"/></svg><h2>Поверни телефон</h2><p>Для игры нужен горизонтальный экран.</p></div>
+</section>
+<noscript>Для запуска игры нужен JavaScript.</noscript>
+<script src="index.js"></script>
+<script>
+'use strict';
+const BUILD = {"id":"53daf91de9a0","date":"14.12.2026","totalSize":105059448,"wasm":39514754,"sha256":"761ed5708433651acc095747f124149b2b04f3b5b7f6ef7ceb9c9a175c3519fe","parts":[{"file":"bay-ec139c13c222d7e4.bin","offset":0,"size":25165824,"sha256":"ec139c13c222d7e449a0713f7af90298ebc75d269a666186f050ba9a7e7618d2"},{"file":"bay-adf539efea108df8.bin","offset":25165824,"size":25165824,"sha256":"adf539efea108df830e781277916da461cb261c91bcb3140e8a5844bd38acf2d"},{"file":"bay-8f55bd11ef127af3.bin","offset":50331648,"size":25165824,"sha256":"8f55bd11ef127af320633232f8b23a24a1b1bfba1098e6e30cb23346b4e756ee"},{"file":"bay-5c073063fd8e1265.bin","offset":75497472,"size":25165824,"sha256":"5c073063fd8e126586432fd19066fdd48573e106492ed8225895a8a45dfcd6ad"},{"file":"bay-e1898e347cfdf36d.bin","offset":100663296,"size":4396152,"sha256":"e1898e347cfdf36d3f59508a84a689140c3b561f9c4b82ac29fcb4ffeb784d5e"}]};
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), frame = $('frame');
+const touchMode = (navigator.maxTouchPoints > 0 &&
+  (matchMedia('(pointer:coarse)').matches || /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) ||
+   !matchMedia('(any-pointer:fine)').matches));
+const api = (() => {
+  let ready = false, modal = '', portrait = false, menu = false, mutedByTab = document.hidden;
+  let scene = false, lastFlags = '', ownership = null, handId = null, walk = null;
+  let pending = {}, keys = [], looks = new Map(), linger = 0, lastZoom = 0;
+  let canvW = 0, canvH = 0;
+  const stick = $('stick'), knob = $('knob'), surface = $('surface');
+  let zoomed = false, shiftX = 0, shiftY = 0, finger = null;
+  function magnify(on) {
+    zoomed = on;
+    $('pageDrag').hidden = !on;
+    $('read').classList.toggle('reading',on);
+    $('read').setAttribute('aria-label',on?'Вернуть размер':'Увеличить меню');
+    shiftX = shiftY = 0;
+    finger = null;
+    resizePage();
+  }
+  function resizePage() {
+    const w = canvW*.375, h = canvH*.375;
+    shiftX = Math.min(w,Math.max(-w,shiftX));
+    shiftY = Math.min(h,Math.max(-h,shiftY));
+    canvas.style.transform = zoomed ? 'translate('+shiftX+'px,'+shiftY+'px) scale(1.75)' : '';
+  }
+  $('read').onclick = () => magnify(!zoomed);
+  // При увеличении свайп сдвигает лист. Координаты обычных касаний
+  // пересчитывает сам движок по реальному прямоугольнику холста.
+  $('pageDrag').addEventListener('pointerdown', e => {
+    if (!zoomed || finger) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    finger = {id:e.pointerId, moved:false,x:e.clientX,y:e.clientY,startX:shiftX,startY:shiftY};
+  });
+  $('pageDrag').addEventListener('pointermove', e => {
+    if (!zoomed || !finger || finger.id !== e.pointerId) return;
+    if (Math.hypot(e.clientX-finger.x,e.clientY-finger.y) < 6) return;
+    finger.moved = true;
+    shiftX = finger.startX + e.clientX-finger.x;
+    shiftY = finger.startY + e.clientY-finger.y;
+    resizePage();
+  });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    $('pageDrag').addEventListener(type,e => {
+      if (!finger || e.pointerId!==finger.id) return;
+      if (type === 'pointerup' && !finger.moved && zoomed) {
+        const pos = {clientX:e.clientX,clientY:e.clientY,bubbles:true,cancelable:true,button:0};
+        canvas.dispatchEvent(new MouseEvent('mousedown',{...pos,buttons:1}));
+        canvas.dispatchEvent(new MouseEvent('mouseup',{...pos,buttons:0}));
+      }
+      finger = null;
+    });
+  }
+  function nav(prev, next, label1, label2, desc1, desc2) {
+    $('nav').hidden = !prev;
+    if (!prev) return;
+    for(const [id,key,label,desc] of [['prev',prev,label1,desc1],['follow',next,label2,desc2]]) {
+      const button=$(id);
+      button.dataset.key=key;
+      button.setAttribute('aria-label',desc);
+      button.textContent=label;
+    }
+  }
+  function layout() {
+    $('read').hidden = modal === 'IceFishing';
+    if (modal === 'IslandMapPanel') nav('plus','minus','+','−','Приблизить','Отдалить');
+    else if (['InventoryPanel','LootPanel','TripPanel','CookingMenu','JournalPanel'].includes(modal))
+      nav('up','down','↑','↓','Выше','Ниже');
+    else if (['FireMenu','SleepMenu','TowerOptics'].includes(modal))
+      nav('left','right','←','→','Влево','Вправо');
+    else nav();
+  }
+  function size() {
+    const w = frame.clientWidth, h = frame.clientHeight;
+    if (!w || !h) return;
+    if (w !== canvW || h !== canvH) {
+      canvW = w; canvH = h; magnify(false);
+      const scale = touchMode ? Math.min(1.38, Math.max(1, devicePixelRatio), 1280/w, 800/h) :
+        Math.min(Math.max(1, devicePixelRatio), 1920/w, 1200/h);
+      const cw = Math.round(w * scale), ch = Math.round(h * scale);
+      if (canvas.width !== cw) canvas.width = cw;
+      if (canvas.height !== ch) canvas.height = ch;
+      portrait = touchMode && w < h;
+      reset();
+      refresh();
+    }
+  }
+  function refresh() {
+    layout();
+    $('drawer').hidden = !ready || !menu;
+    $('turn').hidden = !ready || !portrait;
+    $('pad').hidden = !touchMode || !ready || !!modal || menu || portrait;
+    $('modalKeys').hidden = !touchMode || !ready || !modal || menu || portrait;
+    $('reel').hidden = modal !== 'IceFishing';
+    $('extra').hidden = modal !== 'LootPanel' && modal !== 'FireMenu';
+    $('extra').textContent = modal === 'LootPanel' ? 'Всё' : 'Кухня';
+    $('extra').dataset.key = modal === 'LootPanel' ? 'choose' : 'cook';
+    const fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    $('full').querySelector('span').textContent = fs ? 'В окно' : 'Во весь экран';
+    $('full').hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  }
+  function restStick() {
+    walk = null;
+    stick.style.removeProperty('left');
+    stick.style.removeProperty('top');
+    stick.classList.remove('run');
+    knob.style.removeProperty('transform');
+  }
+  function reset() {
+    clearTimeout(linger);
+    restStick();
+    ownership = null;
+    looks.clear(); lastZoom = 0;
+    handId = null;
+    for (const b of document.querySelectorAll('button.down')) b.classList.remove('down');
+    keys = [];
+    pending = {reset:true};
+  }
+  function drawer(on) {
+    reset(); menu = on; refresh();
+    if (!menu) canvas.focus({preventScroll:true});
+  }
+  function clickKey(tag) {
+    if (!tag || !ready || portrait) return;
+    if (menu) drawer(false);
+    if (keys.length < 6) keys.push(tag);
+    canvas.focus({preventScroll:true});
+  }
+  function interrupt() {
+    mutedByTab = document.hidden;
+    reset();
+  }
+  function inFrame(e) {
+    const r = frame.getBoundingClientRect();
+    return {x:e.clientX-r.left, y:e.clientY-r.top};
+  }
+  function setWalk(point) {
+    const dx = point.x - walk.x, dy = point.y - walk.y, d = Math.hypot(dx, dy);
+    const reach = stick.offsetWidth * .42, ratio = d / reach;
+    const run = ratio > (walk.run ? .75 : .93);
+    walk.run = run;
+    const k = d ? Math.min(.86 * reach, d) / d : 0;
+    knob.style.transform = 'translate(' + dx*k + 'px,' + dy*k + 'px)';
+    stick.classList.toggle('run', run);
+    const gain = ratio < .155 ? 0 : Math.min(1, .57 + .74 * ratio) / d;
+    pending.move = [dx*gain, dy*gain, run];
+  }
+  function distance() {
+    const [a,b] = [...looks.values()];
+    return !b ? 0 : Math.hypot(a.x-b.x,a.y-b.y);
+  }
+  function look(dx,dy,zoom,down) {
+    const prev = pending.look || [0,0,1,false];
+    pending.look = [prev[0]+dx/canvW, prev[1]+dy/canvH, prev[2]*zoom, down];
+  }
+  function begin(e) {
+    if ($('pad').hidden || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    const p = inFrame(e);
+    surface.setPointerCapture(e.pointerId);
+    if (!walk && looks.size === 0 && p.x < canvW*.355 && p.y > canvH*.25) {
+      const r = stick.getBoundingClientRect(), f = frame.getBoundingClientRect();
+      let x = r.left + r.width*.5 - f.left, y = r.top + r.height*.5 - f.top;
+      if (Math.hypot(x-p.x,y-p.y) > r.width*.53) {
+        x = Math.max(36,p.x);
+        y = Math.min(canvH-35,p.y);
+        stick.style.left = x+'px'; stick.style.top = y+'px';
+      }
+      walk = {id:e.pointerId,x,y,run:false};
+      setWalk(p);
+    } else if (looks.size < 2) {
+      const finger = {...p, sx:p.x, sy:p.y, tap:true};
+      looks.set(e.pointerId,finger);
+      clearTimeout(linger);
+      if (looks.size === 2) {
+        for (const a of looks.values()) a.tap = false;
+        lastZoom = distance();
+        look(0,0,1,false);
+      } else {
+        linger = setTimeout(() => {
+          if (looks.size === 1 && looks.get(e.pointerId) === finger) {
+            finger.tap = false; look(0,0,1,true);
+          }
+        },190);
+      }
+    }
+  }
+  function move(e) {
+    const p = inFrame(e);
+    if (walk && walk.id === e.pointerId) { setWalk(p); return; }
+    const a = looks.get(e.pointerId);
+    if (!a) return;
+    const dx = p.x-a.x,dy = p.y-a.y;
+    a.x = p.x; a.y = p.y;
+    if (looks.size === 2) {
+      const next = distance();
+      if (next > 15 && lastZoom > 15) look(0,0,lastZoom/next,false);
+      lastZoom = next;
+    } else if (!a.tap || Math.hypot(p.x-a.sx,p.y-a.sy) > 6) {
+      clearTimeout(linger);
+      look(a.tap ? p.x-a.sx : dx,a.tap ? p.y-a.sy : dy,1,true);
+      a.tap = false;
+    }
+  }
+  function end(e) {
+    if (walk && walk.id === e.pointerId) {
+      restStick(); pending.move = [0,0,false]; return;
+    }
+    const a = looks.get(e.pointerId);
+    if (!a) return;
+    clearTimeout(linger);
+    if (a.tap && e.type === 'pointerup') pending.tap = [a.x/canvW,a.y/canvH];
+    looks.delete(e.pointerId);
+    look(0,0,1,false);
+  }
+  surface.addEventListener('pointerdown',begin);
+  surface.addEventListener('pointermove',move);
+  $('pad').addEventListener('pointermove',e => e.stopPropagation());
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) surface.addEventListener(name,end);
+  for (const button of [$('act'),$('reel')]) {
+    button.addEventListener('pointerdown', e => {
+      if (handId !== null) return;
+      e.preventDefault(); button.setPointerCapture(e.pointerId);
+      handId = e.pointerId; pending.press = true;
+      button.classList.add('down');
+    });
+    for (const name of ['pointerup','pointercancel','lostpointercapture']) {
+      button.addEventListener(name,e => {
+        if (handId !== e.pointerId) return;
+        handId = null; pending.lift = true;
+        button.classList.remove('down');
+      });
+    }
+  }
+  for (const b of document.querySelectorAll('[data-key], #extra')) {
+    b.addEventListener('click',() => clickKey(b.dataset.key));
+  }
+  $('options').onclick = () => drawer(true);
+  $('resume').onclick = () => drawer(false);
+  $('drawer').addEventListener('click',e => { if (e.target === $('drawer')) drawer(false); });
+  $('full').onclick = async () => {
+    try {
+      const root = document.documentElement;
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      }
+    } catch (e) {
+      $('full').querySelector('span').textContent = 'Недоступно';
+    }
+    refresh(); size();
+  };
+  document.addEventListener('visibilitychange', interrupt);
+  window.addEventListener('blur', interrupt);
+  window.addEventListener('pageshow', interrupt);
+  window.addEventListener('resize',size);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(size).observe(frame);
+  document.addEventListener('fullscreenchange', () => {size();refresh()});
+  document.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('keydown', e => {
+    if (menu && e.key === 'Escape') {
+      e.stopImmediatePropagation(); e.preventDefault(); drawer(false);
+    }
+  },true);
+  size();
+  function poll(next, near, choice, cook, shoulder, inside, first, persistent) {
+    if (first || next !== modal) {
+      modal = next; scene = true; magnify(false);
+      reset(); menu = false; refresh();
+      $('local').textContent = persistent ? 'Три записи похода хранятся в этом браузере.' :
+        'Браузер блокирует сохранение на устройстве. После закрытия вкладки записи могут пропасть.';
+    }
+    const flags = Number(near) + 2*choice + 4*cook + 8*shoulder + 16*inside;
+    if (flags !== lastFlags) {
+      lastFlags = flags;
+      $('act').classList.toggle('live',near);
+      $('next').hidden = !choice;
+      $('cook').hidden = !cook;
+      $('angle').hidden = inside && !shoulder;
+      $('view').textContent = shoulder ? 'Вид сверху' : 'Из-за плеча';
+    }
+    const hold = menu || portrait || mutedByTab || !ready;
+    if (hold !== ownership || pending.reset) {
+      ownership = hold;
+      pending.hold = hold;
+    }
+    if (keys.length && !hold) pending.key = keys.shift();
+    for (const k in pending) {
+      const payload = JSON.stringify(pending);
+      pending = {};
+      return payload;
+    }
+    return '';
+  }
+  function show() {
+    size(); ready = true; refresh();
+    $('intro').hidden = true;
+    canvas.focus({preventScroll:true});
+  }
+  return {poll, show, hasScene:()=>scene};
+})();
+window.BayTouch = {poll:api.poll};
+const raf = () => new Promise(resolve=>requestAnimationFrame(resolve));
+const wait = n => new Promise(resolve=>setTimeout(resolve,n));
+const sum = list => list.reduce((a,b)=>a+b,0);
+$('platform').textContent = touchMode ? 'Для телефона' : 'Версия для браузера';
+$('version').textContent = BUILD.date + ' · ' + BUILD.id.slice(0,6);
+$('retry').onclick = () => window.location.reload();
+let broken = false;
+function fail(message) {
+  broken = true;
+  $('intro').hidden = false; $('turn').hidden = true; $('drawer').hidden = true;
+  $('status').hidden = true; $('launch').hidden = true; $('failure').hidden = false;
+  $('reason').textContent = message;
+}
+canvas.addEventListener('webglcontextlost', () => {
+  fail('Браузер остановил графику. Закрой другие тяжёлые вкладки и запусти игру снова.');
+});
+async function fetchPack(engine) {
+  const size = BUILD.totalSize;
+  const bytes = new Uint8Array(size);
+  const loaded = BUILD.parts.map(()=>0);
+  let wasm = 0, index = 0, previous = -1;
+  function refresh() {
+    const pct = Math.min(100, Math.floor(100*(wasm+sum(loaded))/(size+BUILD.wasm)));
+    if (previous === pct) return;
+    previous = pct;
+    $('percent').textContent = pct + '%';
+    $('progress').style.transform = 'scaleX(' + pct/100 + ')';
+  }
+  engine.config.update({onProgress:current=>{wasm = Math.min(current||0,BUILD.wasm);refresh()}});
+  async function part(i,attempt) {
+    const f = BUILD.parts[i];
+    const dest = bytes.subarray(f.offset,f.offset+f.size);
+    loaded[i] = 0;
+    const controller = new AbortController();
+    let timer;
+    function pulse() {
+      clearTimeout(timer);
+      timer = setTimeout(()=>controller.abort(),45000);
+    }
+    pulse();
+    try {
+      const r = await fetch(f.file,{signal:controller.signal,cache:attempt?'reload':'default'});
+      if (!r.ok) throw Error(f.file+' HTTP '+r.status);
+      if (r.body && r.body.getReader) {
+        const reader = r.body.getReader();
+        for (;;) {
+          const {value,done} = await reader.read();
+          if (done) break;
+          pulse();
+          dest.set(value,loaded[i]);
+          loaded[i] += value.length;
+          refresh();
+        }
+      } else {
+        const block = new Uint8Array(await r.arrayBuffer());
+        loaded[i] = block.length;
+        dest.set(block); refresh();
+      }
+    } finally {clearTimeout(timer)}
+    if (loaded[i] !== f.size) throw Error('Размер '+f.file);
+    if (window.crypto && crypto.subtle) {
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',dest));
+      const hex = [...hash].map(i=>i.toString(16).padStart(2,'0')).join('');
+      if (hex !== f.sha256) throw Error('Проверка '+f.file);
+    }
+  }
+  async function worker() {
+    while (index < BUILD.parts.length) {
+      const i = index++;
+      for (let k=0;k<3;k++) {
+        try {
+          await part(i,k);
+          break;
+        } catch (e) {
+          if (k === 2) throw e;
+          $('tip').textContent = 'Связь прервалась. Повторяем загрузку части ' + (i+1) + '.';
+          await wait(800*(k+1));
+        }
+      }
+    }
+  }
+  await Promise.all([engine.init('index'),worker(),worker()]);
+  wasm = BUILD.wasm; refresh();
+  return bytes.buffer;
+}
+async function start() {
+  $('launch').hidden = true;
+  $('status').hidden = false;
+  $('tip').textContent = touchMode ? 'Удобнее играть, когда телефон повёрнут горизонтально.' :
+    'Движение — WASD. Карта — M. Действие — E.';
+  if (typeof Engine === 'undefined') return fail('Не удалось получить движок. Проверь соединение и повтори загрузку.');
+  if (Engine.getMissingFeatures({threads:false}).length) {
+    return fail('Нужны WebGL 2 и WebAssembly. Открой ссылку в актуальном Safari, Chrome, Edge или Firefox.');
+  }
+  const engine = new Engine({args:[],canvas,canvasResizePolicy:0,emscriptenPoolSize:8,
+    ensureCrossOriginIsolationHeaders:false,executable:'index',experimentalVK:false,
+    fileSizes:{'index.pck':BUILD.totalSize,'index.wasm':BUILD.wasm},
+    focusCanvas:true,gdextensionLibs:[],godotPoolSize:4,
+    onExit:()=>{if(!broken)fail('Игра завершена. Для нового запуска нажми «Повторить».')}});
+  let received = false;
+  try {
+    let pack = await fetchPack(engine);
+    received = true;
+    $('phase').textContent = 'Готовим графику';
+    $('status').classList.add('preparing');
+    $('percent').textContent = '';
+    $('tip').textContent = 'Остров загружен. При первом запуске подготовка может занять больше минуты.';
+    await raf(); await raf();
+    await engine.preloadFile(pack,'index.pck');
+    pack = null;
+    await engine.start({args:['--main-pack','index.pck']});
+    const until = performance.now() + 15000;
+    while (!api.hasScene() && performance.now()<until && !broken) await raf();
+    if (!api.hasScene()) throw Error('Сцена не открылась');
+    await raf(); await raf();
+    if (!broken) api.show();
+  } catch (e) {
+    console.error(e);
+    if (!broken) fail(received ?
+      'Не удалось запустить сцену. Закрой лишние вкладки и попробуй снова.' :
+      'Не удалось полностью загрузить игру. Проверь соединение и повтори попытку.');
+  }
+}
+$('start').addEventListener('click', start, {once:true});
+</script>
 </body>
 </html>
-
