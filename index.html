@@ -120,6 +120,38 @@ footer{position:absolute;bottom:calc(3.2vh + var(--bottom));left:calc(14px + var
  #modalKeys #read,#modalKeys #back,#modalKeys #extra{left:1px}
 }
 #pageDrag{position:absolute;inset:0;pointer-events:auto}
+
+.startRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#eco{font-size:clamp(12px,2.9vh,15px);font-weight:550;min-height:42px;padding:4px 2px;background:transparent;border:0;gap:7px;box-shadow:none;text-shadow:0 1px 5px #06111f}
+.switch{width:30px;height:17px;border-radius:20px;box-shadow:0 0 0 1px #e1e9ed88;background:#172534;display:flex;align-items:center;padding:2px}
+.switch:before{content:"";width:13px;height:13px;background:#a5b2bf;border-radius:50%}
+#eco[aria-pressed=true] .switch{background:var(--gold);box-shadow:none}
+#eco[aria-pressed=true] .switch:before{background:#1b222a;margin-left:auto}
+#eco[aria-pressed=true]{color:#ffe0b0}
+#eco:active{color:inherit!important;background:transparent!important}
+@media (orientation:landscape) {
+ .startRow{flex-wrap:nowrap}
+ .startRow #start{white-space:nowrap;gap:17px;padding-inline:16px}
+ #eco{white-space:nowrap}
+}
+@media (max-width:760px) and (orientation:landscape) {
+ .cover{width:min(54vw,362px);margin-left:3.3vw}
+ .startRow{gap:12px}
+ .startRow #start{padding-inline:13px;gap:12px;font-size:14px}
+ .cover h1{font-size:min(15.7vh,10vw)}
+ footer{left:calc(14px + var(--left) + 3.3vw)}
+}
+@media (orientation:portrait) {
+ .startRow{gap:6px}
+ #launch p{margin-top:4px}
+ #eco{min-height:40px}
+}
+@media (max-height:300px) and (orientation:landscape) {
+ .cover h1{font-size:12.3vh;margin:1.6vh 0 3vh}
+ .cover{margin-bottom:4vh}
+ footer{bottom:1.5vh}
+ #failure p,#status p{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -190,8 +222,11 @@ footer{position:absolute;bottom:calc(3.2vh + var(--bottom));left:calc(14px + var
   <div class="overline"><svg><use href="#i-mark"/></svg>Северный остров</div>
   <h1>Зимняя<br>бухта</h1>
   <div id="launch">
-   <button id="start">Начать игру <b aria-hidden="true">→</b></button>
-   <p id="loadHint">Первая загрузка · около 110 МБ</p>
+   <div class="startRow">
+    <button id="start">Начать игру <b aria-hidden="true">→</b></button>
+    <button id="eco" type="button" aria-pressed="false" aria-label="Экономный режим" hidden><span class="switch"></span>Экономный режим</button>
+   </div>
+   <p id="loadHint">Первая загрузка · около 75 МБ</p>
   </div>
   <div id="status" role="status" hidden>
    <div class="bar"><strong id="phase">Загружаем остров</strong><span id="percent"></span></div>
@@ -206,15 +241,34 @@ footer{position:absolute;bottom:calc(3.2vh + var(--bottom));left:calc(14px + var
  <div><svg><use href="#i-turn"/></svg><h2>Поверни телефон</h2><p>Для игры нужен горизонтальный экран.</p></div>
 </section>
 <noscript>Для запуска игры нужен JavaScript.</noscript>
-<script src="index.js"></script>
+<script src="index.js?v=96726356a62b"></script>
 <script>
 'use strict';
-const BUILD = {"id":"53daf91de9a0","date":"14.12.2026","totalSize":105059448,"wasm":39514754,"sha256":"761ed5708433651acc095747f124149b2b04f3b5b7f6ef7ceb9c9a175c3519fe","parts":[{"file":"bay-ec139c13c222d7e4.bin","offset":0,"size":25165824,"sha256":"ec139c13c222d7e449a0713f7af90298ebc75d269a666186f050ba9a7e7618d2"},{"file":"bay-adf539efea108df8.bin","offset":25165824,"size":25165824,"sha256":"adf539efea108df830e781277916da461cb261c91bcb3140e8a5844bd38acf2d"},{"file":"bay-8f55bd11ef127af3.bin","offset":50331648,"size":25165824,"sha256":"8f55bd11ef127af320633232f8b23a24a1b1bfba1098e6e30cb23346b4e756ee"},{"file":"bay-5c073063fd8e1265.bin","offset":75497472,"size":25165824,"sha256":"5c073063fd8e126586432fd19066fdd48573e106492ed8225895a8a45dfcd6ad"},{"file":"bay-e1898e347cfdf36d.bin","offset":100663296,"size":4396152,"sha256":"e1898e347cfdf36d3f59508a84a689140c3b561f9c4b82ac29fcb4ffeb784d5e"}]};
+const RELEASE = {"id":"064b78dc6de0","date":"14.12.2026","totalSize":67428428,"wasm":39514754,"sha256":"57a4386cb7791880760022b675a6c95e6b0101f006928830df07874c025772e0","parts":[{"file":"bay-6c73c8d2423cf71a.bin","offset":0,"size":25165824,"sha256":"6c73c8d2423cf71a880754ca0b0fcc72fd3837b27472395e438dc920b147836e"},{"file":"bay-2ee557472f53b8d8.bin","offset":25165824,"size":25165824,"sha256":"2ee557472f53b8d893d3151e3a30fcb11d88f40e8da24f3866794d6094ebcf10"},{"file":"bay-dda693b2dc86056b.bin","offset":50331648,"size":17096780,"sha256":"dda693b2dc86056b5f42710243589d5a983e78b1ec0247f6e1d6af5527ed9ad3"}],"desktop":{"id":"53daf91de9a0","date":"14.12.2026","totalSize":105059448,"wasm":39514754,"sha256":"761ed5708433651acc095747f124149b2b04f3b5b7f6ef7ceb9c9a175c3519fe","parts":[{"file":"bay-ec139c13c222d7e4.bin","offset":0,"size":25165824,"sha256":"ec139c13c222d7e449a0713f7af90298ebc75d269a666186f050ba9a7e7618d2"},{"file":"bay-adf539efea108df8.bin","offset":25165824,"size":25165824,"sha256":"adf539efea108df830e781277916da461cb261c91bcb3140e8a5844bd38acf2d"},{"file":"bay-8f55bd11ef127af3.bin","offset":50331648,"size":25165824,"sha256":"8f55bd11ef127af320633232f8b23a24a1b1bfba1098e6e30cb23346b4e756ee"},{"file":"bay-5c073063fd8e1265.bin","offset":75497472,"size":25165824,"sha256":"5c073063fd8e126586432fd19066fdd48573e106492ed8225895a8a45dfcd6ad"},{"file":"bay-e1898e347cfdf36d.bin","offset":100663296,"size":4396152,"sha256":"e1898e347cfdf36d3f59508a84a689140c3b561f9c4b82ac29fcb4ffeb784d5e"}],"network":110},"network":75};
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), frame = $('frame');
-const touchMode = (navigator.maxTouchPoints > 0 &&
-  (matchMedia('(pointer:coarse)').matches || /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) ||
+const touchMode = /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent) ||
+  (navigator.maxTouchPoints > 0 && (matchMedia('(pointer:coarse)').matches ||
    !matchMedia('(any-pointer:fine)').matches));
+const settings = new URLSearchParams(location.search);
+const safeFlag = settings.get('safe');
+const onPhone = touchMode || safeFlag === '1' || settings.get('phone') === '1';
+const BUILD = onPhone ? RELEASE : RELEASE.desktop;
+const startupKey = 'winter-start-' + RELEASE.id;
+function pendingStart(value) {
+  try {
+    if (value === undefined) return sessionStorage.getItem(startupKey);
+    if (value) sessionStorage.setItem(startupKey,value);
+    else sessionStorage.removeItem(startupKey);
+  } catch (_) {}
+}
+const again = settings.get('resume') === RELEASE.id && safeFlag === '1';
+const interrupted = !!pendingStart();
+let lean = onPhone && !!(safeFlag === '1' || (safeFlag !== '0' && (interrupted ||
+  /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && touchMode) ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 4))));
+let reserve = lean && (settings.get('reserve') === '1' || pendingStart() === 'lean');
+let broken = false, started = false, playing = false;
 const api = (() => {
   let ready = false, modal = '', portrait = false, menu = false, mutedByTab = document.hidden;
   let scene = false, lastFlags = '', ownership = null, handId = null, walk = null;
@@ -289,7 +343,7 @@ const api = (() => {
     if (!w || !h) return;
     if (w !== canvW || h !== canvH) {
       canvW = w; canvH = h; magnify(false);
-      const scale = touchMode ? Math.min(1.38, Math.max(1, devicePixelRatio), 1280/w, 800/h) :
+      const scale = lean ? Math.min(1.05, 824/w, 540/h) : onPhone ? Math.min(1.13, Math.max(1, devicePixelRatio), 990/w, 650/h) :
         Math.min(Math.max(1, devicePixelRatio), 1920/w, 1200/h);
       const cw = Math.round(w * scale), ch = Math.round(h * scale);
       if (canvas.width !== cw) canvas.width = cw;
@@ -512,25 +566,81 @@ const api = (() => {
     $('intro').hidden = true;
     canvas.focus({preventScroll:true});
   }
-  return {poll, show, hasScene:()=>scene};
+  function suspend() {
+    ready = false; menu = false; reset(); refresh();
+  }
+  function resize() {
+    canvW = 0; size();
+  }
+  return {poll, show, suspend, resize, hasScene:()=>scene};
 })();
-window.BayTouch = {poll:api.poll};
+window.BayTouch = {poll:api.poll,chapter:index=>{
+  if (broken) return;
+  $('phase').textContent = ['Готовим остров','Собираем сцену','Устанавливаем камеру'][index];
+},progress:(i,n)=>{
+  if (broken) return;
+  $('status').classList.remove('preparing');
+  $('tip').textContent = 'Готовим свет, снег и предметы. При первом запуске это может занять минуту.';
+  $('phase').textContent = i<n ? 'Готовим графику' : 'Выходим на причал';
+  const percent = Math.floor(i*100/Math.max(1,n));
+  $('percent').textContent = percent+'%';
+  $('progress').style.transform = 'scaleX('+percent/100+')';
+}};
 const raf = () => new Promise(resolve=>requestAnimationFrame(resolve));
 const wait = n => new Promise(resolve=>setTimeout(resolve,n));
 const sum = list => list.reduce((a,b)=>a+b,0);
-$('platform').textContent = touchMode ? 'Для телефона' : 'Версия для браузера';
-$('version').textContent = BUILD.date + ' · ' + BUILD.id.slice(0,6);
-$('retry').onclick = () => window.location.reload();
-let broken = false;
+$('version').textContent = RELEASE.date + ' · ' + RELEASE.id.slice(0,6);
+$('eco').hidden = !onPhone;
+if (!onPhone) $('loadHint').textContent = 'Первая загрузка · около ' + RELEASE.desktop.network + ' МБ';
+function reflectMode() {
+  $('eco').setAttribute('aria-pressed',String(!!lean));
+  $('platform').textContent = reserve ? 'Щадящий запуск' : touchMode ? 'Для телефона' : 'Версия для браузера';
+  api.resize();
+}
+reflectMode();
+$('eco').onclick = () => {
+  if (!started) {lean = !lean; reserve = false; reflectMode()}
+};
+if (interrupted && lean) $('loadHint').textContent = 'Прошлый запуск прервался. Нагрузка на графику снижена.';
+$('retry').onclick = () => location.reload();
 function fail(message) {
+  if (broken) return;
   broken = true;
+  api.suspend();
   $('intro').hidden = false; $('turn').hidden = true; $('drawer').hidden = true;
   $('status').hidden = true; $('launch').hidden = true; $('failure').hidden = false;
   $('reason').textContent = message;
 }
-canvas.addEventListener('webglcontextlost', () => {
-  fail('Браузер остановил графику. Закрой другие тяжёлые вкладки и запусти игру снова.');
-});
+function restartLean() {
+  const url = new URL(location.href);
+  url.searchParams.set('safe','1');
+  url.searchParams.set('play',RELEASE.id);
+  if (lean) url.searchParams.set('reserve','1');
+  url.searchParams.set('resume',RELEASE.id);
+  if (url.href === location.href) location.reload();
+  else location.replace(url.href);
+}
+function graphicsLost() {
+  if (broken) return;
+  // Only the very first startup can trigger an automatic retry, including on iPhone.
+  const auto = !playing && !again && !reserve;
+  if (auto) {
+    fail('Браузер остановил графику. Снижаем нагрузку и запускаем заново…');
+    $('retry').hidden = true;
+    setTimeout(restartLean,850);
+    return;
+  }
+  fail(playing ?
+    'Графика отключилась. После перезапуска можно загрузить последнюю запись похода.' :
+    'Браузер отключил 3D. Если игра открыта внутри приложения, открой ссылку в Safari или Chrome.');
+  $('retry').textContent = lean ? 'Повторить запуск' : 'Запустить экономно';
+  $('retry').onclick = restartLean;
+}
+// A lost WebGL context cannot be reused by this engine instance.
+canvas.addEventListener('webglcontextlost',event=>{
+  event.preventDefault();
+  graphicsLost();
+},{capture:true});
 async function fetchPack(engine) {
   const size = BUILD.totalSize;
   const bytes = new Uint8Array(size);
@@ -596,17 +706,19 @@ async function fetchPack(engine) {
       }
     }
   }
-  await Promise.all([engine.init('index'),worker(),worker()]);
+  await Promise.all([engine.init('index'),worker(),...(lean ? [] : [worker()])]);
   wasm = BUILD.wasm; refresh();
   return bytes.buffer;
 }
 async function start() {
+  if (started || broken) return;
+  started = true;
   $('launch').hidden = true;
   $('status').hidden = false;
   $('tip').textContent = touchMode ? 'Удобнее играть, когда телефон повёрнут горизонтально.' :
     'Движение — WASD. Карта — M. Действие — E.';
   if (typeof Engine === 'undefined') return fail('Не удалось получить движок. Проверь соединение и повтори загрузку.');
-  if (Engine.getMissingFeatures({threads:false}).length) {
+  if (!window.isSecureContext || !window.fetch || !window.WebAssembly || !window.WebGL2RenderingContext) {
     return fail('Нужны WebGL 2 и WebAssembly. Открой ссылку в актуальном Safari, Chrome, Edge или Firefox.');
   }
   const engine = new Engine({args:[],canvas,canvasResizePolicy:0,emscriptenPoolSize:8,
@@ -625,13 +737,26 @@ async function start() {
     await raf(); await raf();
     await engine.preloadFile(pack,'index.pck');
     pack = null;
-    await engine.start({args:['--main-pack','index.pck']});
-    const until = performance.now() + 15000;
+    pendingStart(lean ? 'lean' : 'normal');
+    // Bind only the actual game canvas, with the attributes used by Godot's explicit swap chain.
+    if (onPhone || (/AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)/.test(navigator.userAgent))) {
+      canvas.dataset.directPresent = '1';
+    }
+    if (!canvas.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true})) {
+      return graphicsLost();
+    }
+    const args = ['--main-pack','index.pck'];
+    if (lean) args.push('--','--economy');
+    if (reserve) args.push('--reserve');
+    await engine.start({args});
+    const until = performance.now() + 180000;
     while (!api.hasScene() && performance.now()<until && !broken) await raf();
+    if (broken) return;
     if (!api.hasScene()) throw Error('Сцена не открылась');
     await raf(); await raf();
-    if (!broken) api.show();
+    if (!broken) {playing = true; api.show(); pendingStart(null)}
   } catch (e) {
+    if (broken) return;
     console.error(e);
     if (!broken) fail(received ?
       'Не удалось запустить сцену. Закрой лишние вкладки и попробуй снова.' :
@@ -639,6 +764,12 @@ async function start() {
   }
 }
 $('start').addEventListener('click', start, {once:true});
+if (again) {
+  const clean = new URL(location.href);
+  clean.searchParams.delete('resume');
+  try {history.replaceState(null,'',clean)} catch (_) {}
+  start();
+}
 </script>
 </body>
 </html>

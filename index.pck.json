@@ -1,39 +1,68 @@
 {
-  "id": "53daf91de9a0",
+  "id": "064b78dc6de0",
   "date": "14.12.2026",
-  "totalSize": 105059448,
+  "totalSize": 67428428,
   "wasm": 39514754,
-  "sha256": "761ed5708433651acc095747f124149b2b04f3b5b7f6ef7ceb9c9a175c3519fe",
+  "sha256": "57a4386cb7791880760022b675a6c95e6b0101f006928830df07874c025772e0",
   "parts": [
     {
-      "file": "bay-ec139c13c222d7e4.bin",
+      "file": "bay-6c73c8d2423cf71a.bin",
       "offset": 0,
       "size": 25165824,
-      "sha256": "ec139c13c222d7e449a0713f7af90298ebc75d269a666186f050ba9a7e7618d2"
+      "sha256": "6c73c8d2423cf71a880754ca0b0fcc72fd3837b27472395e438dc920b147836e"
     },
     {
-      "file": "bay-adf539efea108df8.bin",
+      "file": "bay-2ee557472f53b8d8.bin",
       "offset": 25165824,
       "size": 25165824,
-      "sha256": "adf539efea108df830e781277916da461cb261c91bcb3140e8a5844bd38acf2d"
+      "sha256": "2ee557472f53b8d893d3151e3a30fcb11d88f40e8da24f3866794d6094ebcf10"
     },
     {
-      "file": "bay-8f55bd11ef127af3.bin",
+      "file": "bay-dda693b2dc86056b.bin",
       "offset": 50331648,
-      "size": 25165824,
-      "sha256": "8f55bd11ef127af320633232f8b23a24a1b1bfba1098e6e30cb23346b4e756ee"
-    },
-    {
-      "file": "bay-5c073063fd8e1265.bin",
-      "offset": 75497472,
-      "size": 25165824,
-      "sha256": "5c073063fd8e126586432fd19066fdd48573e106492ed8225895a8a45dfcd6ad"
-    },
-    {
-      "file": "bay-e1898e347cfdf36d.bin",
-      "offset": 100663296,
-      "size": 4396152,
-      "sha256": "e1898e347cfdf36d3f59508a84a689140c3b561f9c4b82ac29fcb4ffeb784d5e"
+      "size": 17096780,
+      "sha256": "dda693b2dc86056b5f42710243589d5a983e78b1ec0247f6e1d6af5527ed9ad3"
     }
-  ]
+  ],
+  "desktop": {
+    "id": "53daf91de9a0",
+    "date": "14.12.2026",
+    "totalSize": 105059448,
+    "wasm": 39514754,
+    "sha256": "761ed5708433651acc095747f124149b2b04f3b5b7f6ef7ceb9c9a175c3519fe",
+    "parts": [
+      {
+        "file": "bay-ec139c13c222d7e4.bin",
+        "offset": 0,
+        "size": 25165824,
+        "sha256": "ec139c13c222d7e449a0713f7af90298ebc75d269a666186f050ba9a7e7618d2"
+      },
+      {
+        "file": "bay-adf539efea108df8.bin",
+        "offset": 25165824,
+        "size": 25165824,
+        "sha256": "adf539efea108df830e781277916da461cb261c91bcb3140e8a5844bd38acf2d"
+      },
+      {
+        "file": "bay-8f55bd11ef127af3.bin",
+        "offset": 50331648,
+        "size": 25165824,
+        "sha256": "8f55bd11ef127af320633232f8b23a24a1b1bfba1098e6e30cb23346b4e756ee"
+      },
+      {
+        "file": "bay-5c073063fd8e1265.bin",
+        "offset": 75497472,
+        "size": 25165824,
+        "sha256": "5c073063fd8e126586432fd19066fdd48573e106492ed8225895a8a45dfcd6ad"
+      },
+      {
+        "file": "bay-e1898e347cfdf36d.bin",
+        "offset": 100663296,
+        "size": 4396152,
+        "sha256": "e1898e347cfdf36d3f59508a84a689140c3b561f9c4b82ac29fcb4ffeb784d5e"
+      }
+    ],
+    "network": 110
+  },
+  "network": 75
 }
